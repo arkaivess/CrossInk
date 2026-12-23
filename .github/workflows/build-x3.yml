@@ -9,12 +9,16 @@ jobs:
           repository: uxjulia/CrossInk
           ref: v2.0.0
           submodules: recursive
+      - uses: actions/checkout@v6
+        with:
+          path: mine
+      - run: git apply mine/.github/synopsis.patch
       - uses: ./.github/actions/setup-platformio
         with:
           cache-scope: default
       - run: pio run -j1 -e default
       - uses: actions/upload-artifact@v7
         with:
-          name: x3-firmware
+          name: x3-synopsis
           path: .pio/build/default/firmware*.bin
           if-no-files-found: error
