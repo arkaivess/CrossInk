@@ -1,0 +1,20 @@
+name: Build X3
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: uxjulia/CrossInk
+          ref: v2.0.0
+          submodules: recursive
+      - uses: ./.github/actions/setup-platformio
+        with:
+          cache-scope: default
+      - run: pio run -j1 -e default
+      - uses: actions/upload-artifact@v7
+        with:
+          name: x3-firmware
+          path: .pio/build/default/firmware*.bin
+          if-no-files-found: error
